@@ -21,6 +21,7 @@ in
     enableMcpIntegration = true;
     context = " ";
     mutableSettings = true;
+    marketplaces.earthtojake = pkgs.text-to-cad.codexPlugin;
   }
   // codingSkills.codex;
 }

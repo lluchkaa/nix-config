@@ -39,6 +39,7 @@
     pkgs.luajit
     pkgs.nixfmt
     pkgs.uv
+    pkgs.text-to-cad.cad
 
     pkgs.yq
     pkgs.coreutils
