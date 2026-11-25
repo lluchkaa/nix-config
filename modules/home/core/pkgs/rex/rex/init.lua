@@ -32,7 +32,9 @@ end
 rex.bind(prefix .. "shift+5", "pane.split.right") -- %
 rex.bind(prefix .. "shift+[Quote]", "pane.split.down") -- "
 rex.bind(prefix .. "o", "pane.focus_next")
-rex.bind(prefix .. ";", "pane.focus_recent.in_tab")
+-- Rex preview 34 uses shared navigation history across panes, tabs, and sessions.
+rex.bind(prefix .. ";", "client.navigate.back")
+rex.bind(prefix .. "tab", "client.navigate.back")
 rex.bind(prefix .. "z", "pane.zoom")
 rex.bind(prefix .. "shift+1", "pane.move_to_new_tab") -- !
 rex.bind(prefix .. "x", "client.close")
@@ -41,7 +43,6 @@ rex.bind(prefix .. "x", "client.close")
 rex.bind(prefix .. "c", "client.tab.new")
 rex.bind(prefix .. "n", "client.tab.next")
 rex.bind(prefix .. "p", "client.tab.previous")
-rex.bind(prefix .. "tab", "client.tab.recent.in_session")
 rex.bind(prefix .. ",", "client.tab.rename")
 rex.bind(prefix .. "shift+7", "client.tab.close") -- &
 rex.bind(prefix .. "w", "pane.go_to")
