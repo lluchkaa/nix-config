@@ -1,4 +1,11 @@
 _: {
+  homebrew.taps = [
+    {
+      name = "apps2samsung/apps2samsung";
+      trusted = true;
+    }
+  ];
+
   homebrew.casks =
     map
       (cask: {
@@ -6,8 +13,10 @@ _: {
         greedy = true;
       })
       [
+        "apps2samsung/apps2samsung/apps2samsung"
         "betterdisplay"
         "brave-browser"
+        "chatgpt"
         "claude"
         "datagrip"
         "discord"
