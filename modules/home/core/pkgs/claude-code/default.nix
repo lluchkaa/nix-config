@@ -26,6 +26,10 @@ in
 {
   home.packages = languageSupport.packages;
 
+  home.shellAliases = {
+    claude-litellm = ''ANTHROPIC_BASE_URL="http://127.0.0.1:4000" claude'';
+  };
+
   programs.claude-code = lib.recursiveUpdate {
     enable = true;
     enableMcpIntegration = true;
@@ -56,6 +60,9 @@ in
         }
       ];
       agentPushNotifEnabled = true;
+      # env = {
+      #   ANTHROPIC_BASE_URL = "http://127.0.0.1:4000/anthropic";
+      # };
       statusLine = {
         type = "command";
         command = "starship statusline claude-code";

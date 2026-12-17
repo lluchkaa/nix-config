@@ -14,6 +14,7 @@ let
     self
     nix-index-database
     catppuccin
+    sops-nix
     ;
 
   systemFunc = if os == "darwin" then inputs.nix-darwin.lib.darwinSystem else nixpkgs.lib.nixosSystem;
@@ -61,6 +62,7 @@ systemFunc {
             userHomeConfig
 
             catppuccin.homeModules.catppuccin
+            sops-nix.homeManagerModules.sops
           ];
         };
       };

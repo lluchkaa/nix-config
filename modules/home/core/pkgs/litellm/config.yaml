@@ -1,0 +1,57 @@
+model_list:
+  # Anthropic (Claude)
+  - model_name: anthropic/*
+    litellm_params:
+      model: anthropic/*
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  # OpenAI
+  - model_name: openai/*
+    litellm_params:
+      model: openai/*
+      api_key: os.environ/OPENAI_API_KEY
+
+  # Google AI Studio (Gemini)
+  - model_name: gemini/*
+    litellm_params:
+      model: gemini/*
+      api_key: os.environ/GEMINI_API_KEY
+
+  # Local Ollama
+  - model_name: ollama_chat/qwen3.5:9b
+    litellm_params:
+      model: ollama_chat/qwen3.5:9b
+      api_base: http://localhost:11434
+
+  - model_name: ollama_chat/gemma4:12b
+    litellm_params:
+      model: ollama_chat/gemma4:12b
+      api_base: http://localhost:11434
+
+  - model_name: ollama_chat/deepseek-r1:14b
+    litellm_params:
+      model: ollama_chat/deepseek-r1:14b
+      api_base: http://localhost:11434
+
+  # NVIDIA NIM
+  - model_name: nvidia_nim/*
+    litellm_params:
+      model: nvidia_nim/*
+      api_key: os.environ/NVIDIA_NIM_API_KEY
+      api_base: https://integrate.api.nvidia.com/v1
+
+litellm_settings:
+  drop_params: true
+
+general_settings:
+  # Bound to 127.0.0.1 only; allow running without a master_key so pass-through
+  # clients (codex, claude-code) can forward their own OAuth/API auth headers.
+  dangerously_permit_weak_or_unset_master_key: true
+  # Native pass-through endpoints (/anthropic for claude-code, /openai for API-key clients)
+  # are built in; forward client headers so native auth/tokens pass upstream.
+  forward_client_headers_to_llm_api: true
+  pass_through_endpoints:
+    - path: /chatgpt/backend-api
+      target: https://chatgpt.com/backend-api
+      include_subpath: true
+      forward_headers: true

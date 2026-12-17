@@ -19,6 +19,7 @@
     ./gpg
     ./herdr
     ./jujutsu
+    ./litellm
     ./mcp
     ./neovim
     ./node

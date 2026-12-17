@@ -4,6 +4,10 @@
   ...
 }:
 {
+  imports = [
+    ./secrets
+  ];
+
   home = {
     inherit username;
 
