@@ -27,7 +27,7 @@ in
   home.packages = languageSupport.packages;
 
   home.shellAliases = {
-    claude-litellm = ''ANTHROPIC_BASE_URL="http://127.0.0.1:4000" claude'';
+    claude-litellm = ''ANTHROPIC_BASE_URL="http://127.0.0.1:4000" ANTHROPIC_API_KEY="$LITELLM_API_KEY" claude'';
   };
 
   programs.claude-code = lib.recursiveUpdate {

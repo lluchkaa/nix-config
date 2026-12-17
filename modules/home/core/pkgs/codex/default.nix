@@ -24,14 +24,16 @@ in
     settings = {
       approval_policy = "on-request";
       approvals_reviewer = "auto_review";
-      chatgpt_base_url = "https://localhost:4443/chatgpt/backend-api/";
       model_providers.litellm = {
         name = "LiteLLM";
         base_url = "http://127.0.0.1:4000/v1";
+        env_key = "LITELLM_API_KEY";
+        env_key_instructions = "Set LITELLM_API_KEY to a key accepted by the local LiteLLM proxy.";
         wire_api = "responses";
       };
     };
     profiles.litellm = {
+      model = "ollama_chat/qwen3.5:9b";
       model_provider = "litellm";
     };
   }

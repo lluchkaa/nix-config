@@ -47,6 +47,12 @@ in
     '';
   };
 
+  programs.zsh.initContent = ''
+    if [ -r "${config.sops.secrets.litellm_master_key.path}" ]; then
+      export LITELLM_API_KEY="$(cat "${config.sops.secrets.litellm_master_key.path}")"
+    fi
+  '';
+
   home.activation.litellmLogDir = lib.mkIf (os == "darwin") (
     lib.hm.dag.entryBetween [ "setupLaunchAgents" ] [ "writeBoundary" ] ''
       run mkdir -p /tmp/litellm

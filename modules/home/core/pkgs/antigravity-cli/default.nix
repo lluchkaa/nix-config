@@ -21,7 +21,7 @@ in
   };
 
   home.shellAliases = {
-    agy-litellm = "agy --settings '{\"modelProvider\":\"gemini\"}'";
+    agy-litellm = ''GEMINI_API_KEY="$LITELLM_API_KEY" agy --settings '{"modelProvider":"gemini"}' '';
   };
 
   programs.antigravity-cli = {

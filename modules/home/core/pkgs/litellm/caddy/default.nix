@@ -8,9 +8,11 @@ let
   caddyfile = pkgs.writeText "litellm-Caddyfile" ''
     {
       admin off
+      auto_https disable_redirects
     }
 
     https://localhost:4443 {
+      bind 127.0.0.1 [::1]
       tls internal
       reverse_proxy 127.0.0.1:4000
     }
