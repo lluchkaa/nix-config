@@ -2,6 +2,7 @@
   jj-starship,
   claude-code-nix,
   codex-cli-nix,
+  antigravity-flake,
 }:
 [
   (import ./nix)
@@ -11,4 +12,5 @@
   (import ./text-to-cad)
   claude-code-nix.overlays.default
   codex-cli-nix.overlays.default
+  antigravity-flake.overlays.antigravity-cli
 ]

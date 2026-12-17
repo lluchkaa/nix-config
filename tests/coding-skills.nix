@@ -7,6 +7,7 @@ let
     matt-pocock-skills = ./fixtures/coding-skills/matt-pocock;
     superpowers = ./fixtures/coding-skills/superpowers;
   };
+  antigravity = (import ../modules/home/core/pkgs/antigravity-cli sources).programs.antigravity-cli;
   # Codex receives no Claude configuration or marketplace sources.
   codex = (import ../modules/home/core/pkgs/codex sources).programs.codex;
   claude =
@@ -21,7 +22,7 @@ let
         ponytail = "/sources/ponytail";
       }
     )).programs.claude-code;
-  transformed = claude.skills.improve-codebase-architecture;
+  expectedImproveArch = "${sources.matt-pocock-skills}/skills/engineering/improve-codebase-architecture";
 in
 # Exercise the distribution through the configurations its callers consume.
 assert claude.skills.grilling == "${sources.matt-pocock-skills}/skills/productivity/grilling";
@@ -49,19 +50,10 @@ assert claude.settings.enabledPlugins."ponytail@ponytail";
 assert claude.settings.model == "sonnet";
 assert claude.configDir == "/home/test/.config/claude";
 assert codex.enable && codex.enableMcpIntegration;
-assert codex.skills.improve-codebase-architecture == transformed;
+assert antigravity.skills == codex.skills;
+assert claude.skills.improve-codebase-architecture == expectedImproveArch;
+assert codex.skills.improve-codebase-architecture == expectedImproveArch;
+assert antigravity.skills.improve-codebase-architecture == expectedImproveArch;
 pkgs.runCommand "coding-skill-distribution-checks" { } ''
-  cat > expected.md <<'EOF'
-  ---
-  name: improve-codebase-architecture
-  description: Metadata compatibility fixture.
-  ---
-
-  # Architecture review fixture
-
-  Keep this skill content and its supporting resource.
-  EOF
-  diff -u expected.md ${transformed}/SKILL.md
-  cmp ${sources.matt-pocock-skills}/skills/engineering/improve-codebase-architecture/HTML-REPORT.md ${transformed}/HTML-REPORT.md
   touch "$out"
 ''

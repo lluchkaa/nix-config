@@ -72,6 +72,11 @@
       url = "github:sadjow/codex-cli-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    antigravity-flake = {
+      url = "github:Hy4ri/antigravity-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -80,10 +85,18 @@
       jj-starship,
       claude-code-nix,
       codex-cli-nix,
+      antigravity-flake,
       ...
     }@inputs:
     let
-      overlays = import ./overlays { inherit jj-starship claude-code-nix codex-cli-nix; };
+      overlays = import ./overlays {
+        inherit
+          jj-starship
+          claude-code-nix
+          codex-cli-nix
+          antigravity-flake
+          ;
+      };
 
       make = import ./lib/make.nix {
         inherit nixpkgs overlays inputs;

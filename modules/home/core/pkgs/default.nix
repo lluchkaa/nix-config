@@ -7,6 +7,7 @@
 {
   imports = [
     ./aerospace
+    ./antigravity-cli
     ./claude-code
     ./codex
     ./copilot
